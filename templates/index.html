@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Controlled Painting App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20260326c">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="ui-wrap">
+        <div class="camera-stage">
+            <img id="video-stream" width="1024" height="576" alt="Live webcam feed">
+            <canvas id="tracking-canvas" width="1024" height="576"></canvas>
+            <canvas id="canvas" class="buffer-canvas" width="1024" height="576"></canvas>
+
+            <div class="brand-corner">
+                <img id="app-logo" src="{{ url_for('static', filename='Logo.jpg') }}?v=logo1" alt="Art&Home Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                <div class="brand-mark">🏠</div>
+                <div class="brand-text">
+                    <strong>Art&Home</strong>
+                    <span>Gesture Controlled Painting App</span>
+                </div>
+            </div>
+
+            <div class="floating-actions">
+                <button id="draw-mode" title="Start Drawing">☝️</button>
+                <button id="change-color" title="Brush Color">✊</button>
+                <button id="clear" title="Clear">🖐️</button>
+                <button id="save" title="Save">👍</button>
+                <button id="clear-history" title="Clear All History" class="danger">🗑️</button>
+            </div>
+
+            <div class="draw-status" id="draw-status">
+                <div>DRAW: READY</div>
+                <div>STABILIZED</div>
+            </div>
+
+            <div class="tips-bar">
+                ☝️ Draw&nbsp;&nbsp;|&nbsp;&nbsp;✊ Color&nbsp;&nbsp;|&nbsp;&nbsp;🖐️ Clear&nbsp;&nbsp;|&nbsp;&nbsp;👍 Save&nbsp;&nbsp;|&nbsp;&nbsp;🗑️ History
+            </div>
+        </div>
+
+        <div id="color-popup" class="color-popup hidden">
+            <div class="color-popup-title">Choose Brush Color</div>
+            <div class="color-popup-grid">
+                <button class="color-choice" data-color="#22d3ee" style="--c:#22d3ee"></button>
+                <button class="color-choice" data-color="#a855f7" style="--c:#a855f7"></button>
+                <button class="color-choice" data-color="#f97316" style="--c:#f97316"></button>
+                <button class="color-choice" data-color="#f43f5e" style="--c:#f43f5e"></button>
+                <button class="color-choice" data-color="#3b82f6" style="--c:#3b82f6"></button>
+                <button class="color-choice" data-color="#84cc16" style="--c:#84cc16"></button>
+                <button class="color-choice" data-color="#facc15" style="--c:#facc15"></button>
+                <button class="color-choice" data-color="#ffffff" style="--c:#ffffff"></button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=20260326c"></script>
+</body>
+</html>
